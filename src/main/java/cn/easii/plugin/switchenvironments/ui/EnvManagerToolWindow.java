@@ -169,7 +169,7 @@ public class EnvManagerToolWindow {
     private JBPanel createGroupPanel() {
         JBPanel panel = new JBPanel<>(new BorderLayout());
         panel.setBackground(UIUtil.getPanelBackground());
-        panel.setBorder(createTitledBorder("Groups"));
+        panel.setBorder(JBUI.Borders.empty());
 
         ActionToolbar toolbar = createGroupToolbar();
         panel.add(toolbar.getComponent(), BorderLayout.NORTH);
@@ -199,14 +199,10 @@ public class EnvManagerToolWindow {
         panel.add(headerPanel, BorderLayout.NORTH);
 
         JBScrollPane scrollPane = new JBScrollPane(variableTable);
-        scrollPane.setBorder(createTitledBorder(""));
+        scrollPane.setBorder(JBUI.Borders.empty());
         panel.add(scrollPane, BorderLayout.CENTER);
 
         return panel;
-    }
-
-    private Border createTitledBorder(String title) {
-        return JBUI.Borders.customLine(UIUtil.getWindowColor(), 1, 1, 1, 1);
     }
 
     private void setupActions() {
@@ -542,10 +538,10 @@ public class EnvManagerToolWindow {
 
         FileChooserDescriptor descriptor = new FileChooserDescriptor(true, false, false, false, false, false);
         descriptor.setTitle("Import Environment Variables");
-        descriptor.setDescription("Select a .env, .properties, or .txt file to import environment variables");
+        descriptor.setDescription("Select a file(.env,.properties,.txt,.sh) to import environment variables");
         descriptor.withFileFilter(file -> {
             String name = file.getName().toLowerCase();
-            return name.endsWith(".env") || name.endsWith(".properties") || name.endsWith(".txt");
+            return name.endsWith(".env") || name.endsWith(".properties") || name.endsWith(".txt") || name.endsWith(".sh");
         });
 
         VirtualFile file = FileChooser.chooseFile(descriptor, null, null);
